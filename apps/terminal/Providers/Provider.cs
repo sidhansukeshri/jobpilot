@@ -10,8 +10,9 @@ public abstract class Provider
 {
     public static readonly Provider Claude = new ClaudeProvider();
     public static readonly Provider Codex = new CodexProvider();
+    public static readonly Provider Fcc = new FccProvider();
 
-    public static readonly Provider[] All = [Claude, Codex];
+    public static readonly Provider[] All = [Claude, Codex, Fcc];
 
     public static readonly ProviderInfo[] Infos = [.. All.Select(p => p.Info)];
 
@@ -50,4 +51,7 @@ public abstract class Provider
     public virtual string SkillCommand(string skill) => $"/jobpilot:{skill}";
 
     public virtual int SubmitKeyPresses(string command) => 1;
+
+    /// <summary>Time for the provider to process typed input before the next submit key.</summary>
+    public virtual TimeSpan SubmitKeyDelay => TimeSpan.FromMilliseconds(75);
 }

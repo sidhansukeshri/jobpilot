@@ -189,6 +189,12 @@ public sealed class TerminalSessionTests : IDisposable
     }
 
     [Fact]
+    public void CodexWaitsForSkillAutocompleteToSettleBeforeSubmitting()
+    {
+        Assert.Equal(TimeSpan.FromMilliseconds(500), Provider.Codex.SubmitKeyDelay);
+    }
+
+    [Fact]
     public async Task SendCommand_IsRejected_WhenStoppedOrForAnotherProvider()
     {
         var ct = TestContext.Current.CancellationToken;

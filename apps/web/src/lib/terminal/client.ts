@@ -7,7 +7,7 @@ export const TERMINAL_WS_URL = `${TERMINAL_HTTP_URL.replace(/^http/, "ws")}/ws`;
 /** URL scheme the host registers on Windows; opening it relaunches an offline host from the browser. */
 export const TERMINAL_PROTOCOL_URL = "jobpilot://start";
 
-export type TerminalProviderId = "claude" | "codex";
+export type TerminalProviderId = "claude" | "codex" | "fcc";
 
 interface TerminalProviderInfo {
   id: TerminalProviderId;
@@ -144,7 +144,9 @@ export function triggerUpdate(): Promise<UpdateResult> {
 }
 
 export function providerDisplayName(provider: TerminalProviderId): string {
-  return provider === "codex" ? "Codex" : "Claude Code";
+  if (provider === "codex") return "Codex";
+  if (provider === "fcc") return "FCC Claude";
+  return "Claude Code";
 }
 
 export function formatSkillCommand(

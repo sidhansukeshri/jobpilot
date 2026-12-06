@@ -6,8 +6,9 @@ using JobPilot.Terminal.Pilot.Telemetry;
 using JobPilot.Terminal.Sessions;
 using Microsoft.Extensions.Logging.Abstractions;
 
-// Pty.Net's macOS forkpty path requires CoreCLR's W^X remapping to be off; harmless under NativeAOT.
-if (OperatingSystem.IsMacOS())
+// Pty.Net uses forkpty paths that require CoreCLR's W^X remapping to be off; harmless under NativeAOT.
+// This must be set before the terminal host launches any PTY child.
+if (OperatingSystem.IsMacOS() || OperatingSystem.IsLinux())
 {
     Environment.SetEnvironmentVariable("DOTNET_EnableWriteXorExecute", "0");
 }

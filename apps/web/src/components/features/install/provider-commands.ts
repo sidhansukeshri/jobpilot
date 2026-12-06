@@ -9,4 +9,8 @@ export const PLUGIN_COMMANDS: Record<TerminalProviderId, readonly string[]> = {
     "/plugin install jobpilot@sukhrob-claude-plugins",
   ],
   codex: ["codex plugin marketplace add suxrobGM/codex-plugins", CODEX_PLUGIN_ADD_COMMAND],
+  fcc: [
+    "/plugin marketplace add https://github.com/suxrobGM/claude-plugins",
+    "/plugin install jobpilot@sukhrob-claude-plugins",
+  ],
 };

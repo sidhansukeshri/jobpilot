@@ -22,10 +22,8 @@ public enum SendResult
 /// <summary>The one live provider session. Replacing or stopping it disposes its process, so stale exits never land.</summary>
 public sealed class TerminalSession : IDisposable
 {
-    private static readonly byte[] EnterKey = "\r"u8.ToArray();
-
     // Sending Enter separately keeps provider TUIs from treating it as pasted text.
-    private static readonly TimeSpan SubmitKeyDelay = TimeSpan.FromMilliseconds(75);
+    private static readonly byte[] EnterKey = "\r"u8.ToArray();
 
     private readonly HostInstall install;
     private readonly ScratchCleaner scratch;
@@ -137,6 +135,7 @@ public sealed class TerminalSession : IDisposable
 
         PtyProcess process;
         int submitKeyPresses;
+        TimeSpan submitKeyDelay;
         lock (sync)
         {
             if (current is null)
@@ -152,12 +151,13 @@ public sealed class TerminalSession : IDisposable
 
             process = current;
             submitKeyPresses = activeProvider.SubmitKeyPresses(command);
+            submitKeyDelay = activeProvider.SubmitKeyDelay;
             process.Write(Encoding.UTF8.GetBytes(command));
         }
 
         for (var press = 0; press < submitKeyPresses; press++)
         {
-            await Task.Delay(SubmitKeyDelay, ct);
+            await Task.Delay(submitKeyDelay, ct);
             lock (sync)
             {
                 // A session replaced during the delay must not receive Enter for a command it never saw.

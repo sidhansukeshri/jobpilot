@@ -42,6 +42,10 @@ internal sealed class CodexProvider : Provider
 
     public override string SkillCommand(string skill) => SkillPrefix + skill;
 
+    // Codex first accepts the skill autocomplete item, then needs time to render the invocation
+    // before the next Enter submits the task.
+    public override TimeSpan SubmitKeyDelay => TimeSpan.FromMilliseconds(500);
+
     // The first Enter only accepts the selected $skill autocomplete item.
     public override int SubmitKeyPresses(string command) =>
         command.StartsWith(SkillPrefix, StringComparison.Ordinal) ? 2 : 1;

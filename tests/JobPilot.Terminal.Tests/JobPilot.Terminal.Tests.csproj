@@ -11,6 +11,8 @@
     <!-- Tests run under JIT even though the host is AOT-published. -->
     <PublishAot>false</PublishAot>
     <IsAotCompatible>false</IsAotCompatible>
+    <EnableMSTestRunner>true</EnableMSTestRunner>
+    <UseVSTest>false</UseVSTest>
   </PropertyGroup>
 
   <ItemGroup>
@@ -20,6 +22,7 @@
 
   <ItemGroup>
     <PackageReference Include="xunit.v3" Version="4.0.1" />
+    <PackageReference Include="Microsoft.Testing.Platform" Version="2.4.0" />
   </ItemGroup>
 
   <ItemGroup>
